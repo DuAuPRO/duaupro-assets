@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>DuauPro — Signature Gmail</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    gap: 48px;
+    font-family: Arial, sans-serif;
+  }
+
+  /* ========= SIGNATURE PRINCIPALE ========= */
+  .signature {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    background: white;
+    border-left: 3px solid #F5A623;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  /* Icône animée */
+  .icon-wrap {
+    position: relative;
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+  }
+
+  .icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #0A1628;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(10,22,40,0.25);
+  }
+
+  /* Anneau rotatif premium */
+  .icon-circle::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #F5A623 0%, #1A6BF5 40%, transparent 60%, #F5A623 100%);
+    z-index: -1;
+    animation: rotateBorder 4s linear infinite;
+  }
+
+  @keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Point bleu pulsant */
+  .pulse-dot {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 18px;
+    height: 18px;
+    z-index: 10;
+  }
+
+  .dot-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: #1A6BF5;
+    box-shadow: 0 0 6px rgba(26,107,245,0.9);
+    animation: dotGlow 2s ease-in-out infinite;
+  }
+
+  .ring1 {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(26,107,245,0.3);
+    animation: pulseRing 2s ease-out infinite;
+  }
+
+  .ring2 {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(26,107,245,0.15);
+    animation: pulseRing 2s ease-out infinite 0.6s;
+  }
+
+  @keyframes pulseRing {
+    0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(2.4); opacity: 0; }
+  }
+
+  @keyframes dotGlow {
+    0%, 100% { box-shadow: 0 0 6px rgba(26,107,245,0.7); }
+    50%       { box-shadow: 0 0 14px rgba(26,107,245,1), 0 0 24px rgba(26,107,245,0.5); }
+  }
+
+  /* Info texte */
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .name {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0A1628;
+    letter-spacing: 0.3px;
+  }
+
+  .title {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1A6BF5;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .divider {
+    width: 32px;
+    height: 1px;
+    background: #F5A623;
+    margin: 6px 0;
+  }
+
+  .contact-line {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #6B7A8D;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.8;
+  }
+
+  .contact-line a {
+    color: #6B7A8D;
+    text-decoration: none;
+  }
+
+  .contact-line a:hover {
+    color: #1A6BF5;
+  }
+
+  .dot-sep {
+    color: #F5A623;
+    font-size: 14px;
+  }
+
+  /* ========= SECTION INSTRUCTIONS ========= */
+  .instructions {
+    max-width: 520px;
+    width: 100%;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+  }
+
+  .instructions h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #0A1628;
+    margin-bottom: 16px;
+  }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    background: #0A1628;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.6;
+  }
+
+  .step-text strong {
+    color: #0A1628;
+  }
+
+  .note {
+    margin-top: 16px;
+    padding: 12px;
+    background: #EFF6FF;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #1A6BF5;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- SIGNATURE VISUELLE -->
+<div class="signature" id="signature">
+
+  <!-- Icône animée -->
+  <div class="icon-wrap">
+    <div class="icon-circle">
+      <svg width="36" height="36" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 10 Q12 6 16 6 H52 Q80 6 80 38 Q80 80 52 80 H16 Q12 80 12 76 Z" fill="#F5A623" opacity="0.85"/>
+        <path d="M8 6 Q8 2 12 2 H50 Q78 2 78 36 Q78 78 50 78 H12 Q8 78 8 74 Z" fill="#0A1628"/>
+        <path d="M20 16 H42 Q62 16 62 40 Q62 62 42 62 H20 Z" fill="#0A1628"/>
+        <path d="M28 24 H40 Q52 24 52 40 Q52 55 40 55 H28 Z" fill="white"/>
+        <rect x="20" y="16" width="10" height="46" rx="2" fill="white"/>
+      </svg>
+      <div class="pulse-dot">
+        <div class="ring2"></div>
+        <div class="ring1"></div>
+        <div class="dot-core"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Infos -->
+  <div class="info">
+    <div class="name">Martin Dubé</div>
+    <div class="title">Fondateur · DuauPro.ai</div>
+    <div class="divider"></div>
+    <div class="contact-line">
+      <a href="tel:5142120500">514-212-0500</a>
+      <span class="dot-sep">·</span>
+      <a href="mailto:duaupro.ai@gmail.com">duaupro.ai@gmail.com</a>
+    </div>
+    <div class="contact-line">
+      <a href="https://duaupro.ai" target="_blank">duaupro.ai</a>
+      <span class="dot-sep">·</span>
+      <span style="color:#F5A623; font-size:11px; font-weight:600;">L'IA qui vend des voitures de plus.</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <h2>Comment installer dans Gmail</h2>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-text">Ouvre <strong>Gmail</strong> sur ordinateur → ⚙️ Paramètres → <strong>Voir tous les paramètres</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-text">Onglet <strong>Général</strong> → descends jusqu'à <strong>Signature</strong> → clique <strong>Créer</strong></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-text">Dans la boîte signature, clique sur l'icône <strong>image</strong> → URL → colle le lien de ton icône hébergée <em>(ou copie-colle directement le bloc HTML ci-dessous)</em></div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-text">Sauvegarde → <strong>Enregistrer les modifications</strong> en bas de page</div>
+  </div>
+
+  <div class="note">
+    ⚡ <strong>Note :</strong> L'animation (point pulsant) sera visible si le destinataire ouvre l'email dans Gmail ou Apple Mail. Outlook peut afficher l'image fixe seulement — ce qui reste propre et professionnel.
+  </div>
+</div>
+
+</body>
+</html>
